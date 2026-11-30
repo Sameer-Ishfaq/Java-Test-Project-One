@@ -20,19 +20,19 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 
 public class GetSpartansByIdSteps {
-    private SharedAuthStep auth;
+    private final SharedAuthStep auth;
     public GetSpartansByIdSteps(SharedAuthStep auth){
+
         this.auth = auth;
     }
     private final String BASE_URI = "https://spartaacademyapi20240530152521.azurewebsites.net/api/Spartans";
     private final String BASE_URI_FOR_LOGIN = "https://spartaacademyapi20240530152521.azurewebsites.net";
-    private RequestSpecification request = RestAssured
+    private final RequestSpecification request = RestAssured
             .given()
             .header("Accept", "/json")
             .baseUri(BASE_URI);
 
     private Response response;
-   // private String token;
 
 
 @Given("i am authenticated")
@@ -54,7 +54,7 @@ public void iAmAuthenticated() {
 
 }
 
-    @When("i send a GET request retrieving a valid id {int}")
+    @When("i send a GET request retrieving a valid {int}")
     public void iSendAGETRequestRetrievingAValidId(int validId) {
 
         response = request
@@ -62,16 +62,6 @@ public void iAmAuthenticated() {
                 .accept("application/json")
                 .when()
                 .get("/" + validId)
-                .thenReturn();
-    }
-
-    @When("i send a GET request to the endpoint with id {int}")
-    public void iSendAGETRequestToTheEndpointWithId(int id) {
-        response = request
-                .header("Authorization","Bearer " + auth.getToken())
-                .accept("application/json")
-                .when()
-                .get("/" + id)
                 .thenReturn();
     }
 

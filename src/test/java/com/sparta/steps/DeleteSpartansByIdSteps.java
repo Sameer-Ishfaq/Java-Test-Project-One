@@ -28,7 +28,7 @@ public class DeleteSpartansByIdSteps {
 
     @Given("a spartan exists with a valid id")
     public void aSpartanExistsWithAValidId() {
-         createdId = 2;
+         createdId = 8;
          auth.setSpartanId(createdId);
         //    ************************************************************************
 ////          ** Attempting a delete request using this JSON body returns 500 error. Did everything i could to resolve this but no progress
@@ -69,22 +69,21 @@ public class DeleteSpartansByIdSteps {
 // //  ************************************************************************
     }
 
-    @When("i send a DELETE request with a valid id")
-    public void iSendADELETERequestWithAValidId() {
+    @When("i send a DELETE request")
+    public void iSendADELETERequest() {
         response = request
                 .header("Authorization","Bearer " + auth.getToken())
-               // .log().all()
                 .when()
                 .delete("/" + auth.getSpartanId())
                 .thenReturn();
-
     }
-    @When("i send a DELETE request to an invalid id")
-    public void iSendADELETERequestToAnInvalidId(){
+
+    @When("i send a DELETE request to an invalid {int}")
+    public void iSendADELETERequestToAnInvalidId(int invalidId) {
         response = request
                 .header("Authorization","Bearer " + auth.getToken())
                 .when()
-                .delete("/" + auth.getSpartanId())
+                .delete("/" + invalidId)
                 .thenReturn();
     }
 

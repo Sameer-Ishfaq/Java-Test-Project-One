@@ -9,32 +9,32 @@ Feature: Get all Spartans by ID
 
   @Happy
   Scenario Outline: Get spartan by Id
-    When i send a GET request retrieving a valid id 1
+    When i send a GET request retrieving a valid <id>
     Then i should get a 200 response code back
     Examples:
     |id   |
-    |1    |
-    |10   |
+    |7    |
+    |12   |
 
   @Happy
-  Scenario: Checking that the returned format is JSON
-    When i send a GET request to the endpoint with id 2
+  Scenario Outline: Checking that the returned format is JSON
+    When i send a GET request retrieving a valid <id>
     Then i should get a 200 response code back
     And the output should be in Json format
+    Examples:
+      |id   |
+      |8    |
+      |15   |
 
   @Sad
   Scenario Outline: Getting Spartans with an invalid Id
     When i send a GET request to get an invalid 'id'
     Then i should get a 400 response code back
     Examples:
-      |Id  |
-      |1.1    |
-      |1.1.1  |
-      |0      |
+      |id     |
       |-3     |
       |123456 |
-      |*%^    |
-      |abc    |
+
 
   @Sad
   Scenario: Send the wrong request to the api

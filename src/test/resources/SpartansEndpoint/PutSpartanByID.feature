@@ -10,8 +10,8 @@ Feature: Updating Spartan details via PUT request
     Then i should receive a 204 response code in return
     Examples:
       |Id   |
-      |1    |
-      |10   |
+      |12    |
+      |7   |
 
   @Sad
   Scenario Outline: Updating spartan details with a numerical invalid Id
