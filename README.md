@@ -27,6 +27,9 @@ The diagram shows, in a simple and easy-to-understand way, the connection betwee
 
 - **URL:** `/Auth/login`
 - **Requests available:** `POST`
+  
+
+**Available tests:**
 
 | Request | Description |
 |---------|-------------|
@@ -50,6 +53,8 @@ The diagram shows, in a simple and easy-to-understand way, the connection betwee
 - **Prerequisites:** Authorisation required
 - **Requests available:** `GET`, `POST`, `DELETE`, `PUT`
 
+**Available tests:**
+
 | Request | Description |
 |---------|-------------|
 | GET | Get all Spartans |
@@ -71,7 +76,7 @@ When submitting a `POST` request with a valid JSON body, the API returns a `500`
 
 ## Guidelines for future testers
 
-1. To contribute to this project, clone the repository onto your local machine before pulling the files.
+1. To contribute to this project, clone the repository onto your local machine or pull the project using git commands.
 2. When making changes, do so on a separate branch to avoid errors in the original code.
 3. When all new tests are passing, conduct regression and confirmation tests to ensure the (un)changed code is free of errors.
 4. Merge your branch into `main` when your contributions are complete.
