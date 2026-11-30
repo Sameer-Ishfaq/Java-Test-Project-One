@@ -13,6 +13,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class PostSpartanDetailsSteps {
     private SharedAuthStep auth;
     public PostSpartanDetailsSteps(SharedAuthStep auth){
+
         this.auth = auth;
     }
     private String BASE_URI = "https://spartaacademyapi20240530152521.azurewebsites.net/api/Spartans";
@@ -60,6 +61,18 @@ public class PostSpartanDetailsSteps {
                 .thenReturn();
         System.out.println(response.asPrettyString());
 
+
+    }
+
+    @When("i send a POST request with an invalid numerical {int}")
+    public void iSendAPOSTRequestWithAnInvalidNumericalId(int invalidId) {
+        response = request
+                .header("Authorization","Bearer " + auth.getToken())
+                .contentType("application/json")
+                .when()
+                .post("/" + invalidId)
+                .thenReturn();
+        System.out.println(response.asPrettyString());
 
     }
 

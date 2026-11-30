@@ -110,9 +110,9 @@ Feature: Send a POST request to create a new spartan
       |Ishfaq     |University of Glasgow  |AI & ML          |Data         |Cathy      |2026-09-05T09:00:00.000Z | 2026-12-14T17:00:00.000Z |True       |
 
     Scenario Outline:
-      When i send a PUT request with an invalid numerical <Id>
-      Then i should receive a 404 response code in return
+      When i send a POST request with an invalid numerical <Id>
+      Then i should be returned a 405 response code
       Examples:
-        |Id  |
-        |-3     |
-        |123456 |
+        |Id          |
+        |-3          |
+        |123456      |

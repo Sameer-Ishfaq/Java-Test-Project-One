@@ -73,6 +73,11 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+    <plugin>
+        <groupId>net.masterthought</groupId>
+        <artifactId>maven-cucumber-reporting</artifactId>
+        <version>5.8.6</version>
+    </plugin>
 
 
 </project>
